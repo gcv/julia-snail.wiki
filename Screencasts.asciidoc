@@ -1,0 +1,5 @@
+# Screencasts
+
+## 2020-01-26
+
+image::https://github.com/gcv/julia-snail/wiki/screencasts/screencast-2020-01-26.gif[screencast-2020-01-26]
