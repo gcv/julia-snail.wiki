@@ -2,4 +2,4 @@
 
 Welcome to the Snail wiki.
 
-- [[Tips and Tricks|Tips and Tricks.adoc]]
+- link:../Tips-and-Tricks.adoc[Tips and Tricks]
