@@ -1,10 +1,13 @@
+;;; -*- lexical-binding: t; -*-
+
 (let* ((idx -1)
        (notes (list "\n   Welcome to Snail,  \n  a Julia development  \n      environment."
                     "\n  Start a Julia REPL: \n\n        C-c C-z"
                     "\n REPL display is fast \n  thanks to libvterm."
+                    "\n\n  Let's show a graph. \n"
                     "\n  Flip back to source \n        buffer:        \n        C-c C-z"
                     "\n    Try to load the   \n        module:        \n        C-c C-k"
-                    "An error. We forgot to\n activate the package. \n   Dismiss the error:  \n           q"
+                    "\n    Inactive package.\n   Dismiss the error:  \n           q"
                     "\n Activate the package:\n\n        C-c C-a"
                     "\n   Load the module:   \n\n        C-c C-k"
                     "\n\n     Run some code.    "
@@ -15,7 +18,7 @@
                     "\n      Jump back:      \n\n          M-,"
                     "\n Jump to another file:\n\n          M-."
                     "\n      Jump back:      \n\n          M-,"
-                    "\n      Completion:     \n\n M-x company-complete\n      (I use C-.)"
+                    "\n      Completion:     \n\n M-x company-complete\n"
                     "\n\n     Happy hacking!")))
   (cl-defun screencast-posframe-notes (&optional arg)
     (interactive "P")
@@ -32,15 +35,16 @@
              (posframe-show buf
                             :internal-border-width 2
                             :internal-border-color "white"
-                            :width 23
-                            :height 5
+                            :min-width 23
+                            :min-height 5
                             :poshandler (lambda (info) (cons 20
-                                                             (- 0 20
+                                                             (- 0 50
                                                                 (plist-get info :mode-line-height)
                                                                 (plist-get info :minibuffer-height))))
-                            :font (font-spec :family "DejaVu Sans Mono"
+                            :font (font-spec :family "Monaco"
                                              :width 'normal
-                                             :size 20
+                                             :slant 'normal
+                                             :size 15
                                              :weight 'normal))
              (screencast-posframe-notes)
              )
@@ -52,4 +56,4 @@
                (insert (seq-elt notes idx))
                (incf idx)))))))
 
-;;(global-set-key (kbd "H-n") #'screencast-posframe-notes)
+(global-set-key (kbd "H-n") #'screencast-posframe-notes)
