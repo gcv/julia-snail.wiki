@@ -3,3 +3,4 @@
 Welcome to the Snail wiki.
 
 - link:Tips-and-Tricks[Tips and Tricks]
+- link:Debugging-Remote-REPL-SSH-Tunnels[Debugging Remote REPL SSH Tunnels]
