@@ -4,16 +4,16 @@
 toc::[]
 
 
-# Workflow
+## Workflow
 
-##  Simple
+###  Simple
 
 The default workflow for Julia is to edit the code and then use `julia-snail-send-buffer-file`, `julia-snail-send-region`, or `julia-snail-send-top-level-form` to update the Julia process running in the REPL.
 
 You would generally start by using `julia-snail-send-buffer-file` on the root file of your project, and proceed to use REPL-driven development as you see fit.
 
 
-##  Revise
+###  Revise
 
 https://github.com/timholy/Revise.jl[Revise] is a popular tool for automatically updating the state of a Julia session. If you use it, then you no longer need to use `julia-snail-send-buffer-file`, `julia-snail-send-region`, or `julia-snail-send-top-level-form`. Snail is compatible with Revise: xref and autocomplete will work as expected as you modify your code.
 
@@ -22,7 +22,7 @@ https://github.com/timholy/Revise.jl[Revise] is a popular tool for automatically
 (Refer to https://github.com/gcv/julia-snail/issues/25[the discussion] which prompted this section.)
 
 
-# Alternative Unicode substitution
+## Alternative Unicode substitution
 
 From https://github.com/dahtah[dahtah] (https://github.com/gcv/julia-snail/issues/43[suggestion ticket link]):
 
@@ -46,7 +46,7 @@ and you can add
 in your `julia-snail-mode-hook` to make it work.
 
 
-# `company-mode` integration
+## `company-mode` integration
 
 Snail usually tries to stick to stock Emacs facilities. In a few cases, it checks if a particular extra package is installed, and enables a little extra functionality.
 
