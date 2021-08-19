@@ -1,10 +1,8 @@
-# Debugging Remote REPL SSH Tunnels
-
 Sometimes, remote REPL sessions fail to start. This wiki page collects some
 ideas about how to go about debugging this problem.
 
 
-## Use a netcat client instead of Emacs
+# Use a netcat client instead of Emacs
 
 One way to understand what may have gone wrong is to get Emacs out of the
 picture and understand what happens with the SSH tunnel. To do this, use netcat

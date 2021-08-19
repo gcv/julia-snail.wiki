@@ -1,6 +1,4 @@
-# Julia Snail Wiki
-
-Welcome to the Snail wiki.
+Welcome to the Julia Snail wiki.
 
 - link:Tips-and-Tricks[Tips and Tricks]
 - link:Debugging-Remote-REPL-SSH-Tunnels[Debugging Remote REPL SSH Tunnels]
