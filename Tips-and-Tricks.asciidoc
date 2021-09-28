@@ -57,3 +57,17 @@ If you find this too slow or annoying, you can turn off this behavior:
 ----
 (customize-set-variable 'julia-snail-company-doc-enable nil)
 ----
+
+
+## Selectively disabling Snail features
+
+If something in Snail does not fit your workflow, most of its Emacs integrations can be selectively disabled. Modify the following as desired:
+[source,elisp]
+----
+(add-hook 'julia-snail-mode-hook
+  (lambda ()
+    (remove-hook 'completion-at-point-functions #'julia-snail-company-capf t)
+    (remove-hook 'completion-at-point-functions #'julia-snail-repl-completion-at-point t)
+    (remove-function (local 'eldoc-documentation-function) #'julia-snail-eldoc)
+    (remove-hook 'xref-backend-functions #'julia-snail-xref-backend t)))
+----
