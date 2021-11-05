@@ -71,3 +71,25 @@ If something in Snail does not fit your workflow, most of its Emacs integrations
     (remove-function (local 'eldoc-documentation-function) #'julia-snail-eldoc)
     (remove-hook 'xref-backend-functions #'julia-snail-xref-backend t)))
 ----
+
+
+## Copying a region into the REPL
+
+From https://github.com/gcv/julia-snail/issues/67[suggestion ticket link]:
+
+The following function __copies__ a region of code into the REPL like `julia-snail-send-line`, as opposed to `julia-snail-send-region` which uses the Snail network connection to evaluate the code.
+
+[source,elisp]
+----
+(defun julia-snail-copy-repl-region ()
+  "Copy the region (requires transient-mark) to the Julia REPL and evaluate it.
+This is not module-context aware."
+  (interactive)
+  (if (null (use-region-p))
+      (user-error "No region selected")
+    (let* ((block-start (region-beginning))
+           (block-end (region-end))
+           (text (s-trim (buffer-substring-no-properties block-start block-end))))
+      (julia-snail--send-to-repl text)
+      (julia-snail--flash-region (point-at-bol) (point-at-eol)))))
+----
