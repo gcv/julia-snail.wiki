@@ -75,6 +75,8 @@ If something in Snail does not fit your workflow, most of its Emacs integrations
 
 ## Copying a region into the REPL
 
+NOTE: This section is slightly outdated. `julia-snail-send-region` now copies code directly into the REPL when invoked with two prefix arguments (`C-u C-u`).
+
 A https://github.com/gcv/julia-snail/issues/67[suggestion] about using the REPL a little more like a notebook:
 
 The following function __copies__ a region of code into the REPL like `julia-snail-send-line`, as opposed to `julia-snail-send-region` which uses the Snail network connection to evaluate the code.
