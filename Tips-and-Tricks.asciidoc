@@ -95,3 +95,8 @@ This is not module-context aware."
       (julia-snail--send-to-repl text)
       (julia-snail--flash-region (point-at-bol) (point-at-eol)))))
 ----
+
+
+## Enabling `JuliaSyntax` in Julia <1.10
+
+`JuliaSyntax.jl` is the new Julia parser in 1.10. It seems to cause problems when manually loaded in 1.9 and earlier, so please read the https://github.com/gcv/julia-snail/issues/128[discussion here for tips on enabling it].
